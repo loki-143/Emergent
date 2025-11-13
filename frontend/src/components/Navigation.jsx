@@ -26,9 +26,9 @@ export const Navigation = () => {
 
   return (
     <nav className="sticky top-0 z-50" style={{
-      background: 'rgba(255, 255, 255, 0.9)',
+      background: 'rgba(255, 255, 255, 0.95)',
       backdropFilter: 'blur(12px)',
-      borderBottom: '1px solid rgba(255, 107, 157, 0.1)'
+      borderBottom: '1px solid #e5e7eb'
     }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
@@ -37,7 +37,7 @@ export const Navigation = () => {
               width: '40px',
               height: '40px',
               borderRadius: '12px',
-              background: 'linear-gradient(135deg, #ff6b9d 0%, #c06c84 100%)',
+              background: 'linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -50,7 +50,7 @@ export const Navigation = () => {
             <span style={{
               fontSize: '1.25rem',
               fontWeight: '700',
-              background: 'linear-gradient(135deg, #ff6b9d 0%, #c06c84 100%)',
+              background: 'linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%)',
               WebkitBackgroundClip: 'text',
               backgroundClip: 'text',
               WebkitTextFillColor: 'transparent'
@@ -64,12 +64,12 @@ export const Navigation = () => {
               data-testid="nav-home"
               style={{
                 fontWeight: isActive('/') ? '600' : '500',
-                color: isActive('/') ? '#ff6b9d' : '#4a5568',
+                color: isActive('/') ? '#3b82f6' : '#4b5563',
                 textDecoration: 'none',
                 transition: 'color 0.2s'
               }}
-              onMouseEnter={(e) => e.target.style.color = '#ff6b9d'}
-              onMouseLeave={(e) => !isActive('/') && (e.target.style.color = '#4a5568')}
+              onMouseEnter={(e) => e.target.style.color = '#3b82f6'}
+              onMouseLeave={(e) => !isActive('/') && (e.target.style.color = '#4b5563')}
             >
               Home
             </Link>
@@ -78,12 +78,12 @@ export const Navigation = () => {
               data-testid="nav-tools"
               style={{
                 fontWeight: isActive('/tools') ? '600' : '500',
-                color: isActive('/tools') || location.pathname.startsWith('/tools/') ? '#ff6b9d' : '#4a5568',
+                color: isActive('/tools') || location.pathname.startsWith('/tools/') ? '#3b82f6' : '#4b5563',
                 textDecoration: 'none',
                 transition: 'color 0.2s'
               }}
-              onMouseEnter={(e) => e.target.style.color = '#ff6b9d'}
-              onMouseLeave={(e) => !(isActive('/tools') || location.pathname.startsWith('/tools/')) && (e.target.style.color = '#4a5568')}
+              onMouseEnter={(e) => e.target.style.color = '#3b82f6'}
+              onMouseLeave={(e) => !(isActive('/tools') || location.pathname.startsWith('/tools/')) && (e.target.style.color = '#4b5563')}
             >
               Tools
             </Link>
@@ -92,12 +92,12 @@ export const Navigation = () => {
               data-testid="nav-prompts"
               style={{
                 fontWeight: isActive('/prompts') ? '600' : '500',
-                color: isActive('/prompts') ? '#ff6b9d' : '#4a5568',
+                color: isActive('/prompts') ? '#3b82f6' : '#4b5563',
                 textDecoration: 'none',
                 transition: 'color 0.2s'
               }}
-              onMouseEnter={(e) => e.target.style.color = '#ff6b9d'}
-              onMouseLeave={(e) => !isActive('/prompts') && (e.target.style.color = '#4a5568')}
+              onMouseEnter={(e) => e.target.style.color = '#3b82f6'}
+              onMouseLeave={(e) => !isActive('/prompts') && (e.target.style.color = '#4b5563')}
             >
               Prompts
             </Link>
@@ -106,12 +106,12 @@ export const Navigation = () => {
               data-testid="nav-community"
               style={{
                 fontWeight: isActive('/community') ? '600' : '500',
-                color: isActive('/community') ? '#ff6b9d' : '#4a5568',
+                color: isActive('/community') ? '#3b82f6' : '#4b5563',
                 textDecoration: 'none',
                 transition: 'color 0.2s'
               }}
-              onMouseEnter={(e) => e.target.style.color = '#ff6b9d'}
-              onMouseLeave={(e) => !isActive('/community') && (e.target.style.color = '#4a5568')}
+              onMouseEnter={(e) => e.target.style.color = '#3b82f6'}
+              onMouseLeave={(e) => !isActive('/community') && (e.target.style.color = '#4b5563')}
             >
               Community
             </Link>
