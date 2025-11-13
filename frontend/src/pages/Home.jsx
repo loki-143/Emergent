@@ -138,7 +138,7 @@ export const Home = () => {
         <p className="section-subtitle">Most popular AI tools loved by our community</p>
         
         <div className="tools-grid">
-          {trendingTools.map((tool) => (
+          {displayTools.map((tool) => (
             <div
               key={tool.id}
               className="tool-card"
