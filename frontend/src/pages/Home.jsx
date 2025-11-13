@@ -130,51 +130,76 @@ export const Home = () => {
       </section>
 
       {/* Trending Tools */}
-      <section className="section" style={{ background: 'rgba(255, 255, 255, 0.5)' }} data-testid="trending-section">
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
-          <TrendingUp size={32} style={{ color: '#ff6b9d' }} />
-          <h2 className="section-title">Trending Tools</h2>
+      <section className="section" style={{ background: 'white' }} data-testid="trending-section">
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '2rem', flexWrap: 'wrap', gap: '1rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+            <TrendingUp size={24} style={{ color: '#3b82f6' }} />
+            <h2 style={{ fontSize: '1.875rem', fontWeight: '700', color: '#111827', margin: 0 }}>Trending Tools</h2>
+            <span style={{ fontSize: '0.875rem', color: '#6b7280' }}>• Auto-updated</span>
+          </div>
+          <Button onClick={() => navigate('/tools')} variant="ghost" style={{ color: '#3b82f6', fontWeight: '600' }} data-testid="view-all-trending">
+            View All →
+          </Button>
         </div>
-        <p className="section-subtitle">Most popular AI tools loved by our community</p>
         
-        <div className="tools-grid">
+        <div style={{ display: 'flex', gap: '1.5rem', overflowX: 'auto', paddingBottom: '1rem' }}>
           {displayTools.map((tool) => (
             <div
               key={tool.id}
-              className="tool-card"
+              style={{
+                flexShrink: 0,
+                width: '320px',
+                background: 'white',
+                borderRadius: '12px',
+                border: '1px solid #e5e7eb',
+                padding: '1.5rem',
+                cursor: 'pointer',
+                transition: 'all 0.2s'
+              }}
               onClick={() => navigate(`/tools/${tool.id}`)}
-              style={{ cursor: 'pointer' }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.boxShadow = '0 8px 16px rgba(0, 0, 0, 0.1)';
+                e.currentTarget.style.borderColor = '#3b82f6';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.boxShadow = 'none';
+                e.currentTarget.style.borderColor = '#e5e7eb';
+              }}
               data-testid={`trending-tool-${tool.id}`}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1rem' }}>
-                <img src={tool.logo_url} alt={tool.name} className="tool-logo" />
-                <div style={{ flex: 1 }}>
-                  <h3 style={{ fontSize: '1.25rem', fontWeight: '600', color: '#2d3748', marginBottom: '0.25rem' }}>
-                    {tool.name}
-                  </h3>
-                  <span className={`pricing-badge ${getPricingClass(tool.pricing_model)}`}>
-                    {tool.pricing_model}
-                  </span>
+              <div style={{ display: 'flex', alignItems: 'start', justifyContent: 'space-between', marginBottom: '1rem' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                  <img src={tool.logo_url} alt={tool.name} style={{ width: '40px', height: '40px', objectFit: 'contain' }} />
+                  <div>
+                    <h3 style={{ fontSize: '1.125rem', fontWeight: '600', color: '#111827', marginBottom: '0.25rem' }}>
+                      {tool.name}
+                    </h3>
+                    <span className={`pricing-badge ${getPricingClass(tool.pricing_model)}`} style={{ fontSize: '0.75rem' }}>
+                      {tool.pricing_model}
+                    </span>
+                  </div>
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
+                  <Star size={16} fill="#fbbf24" style={{ color: '#fbbf24' }} />
+                  <span style={{ fontSize: '0.875rem', fontWeight: '600', color: '#111827' }}>{tool.rating}</span>
+                  <span style={{ fontSize: '0.875rem', color: '#6b7280' }}>({tool.reviews})</span>
                 </div>
               </div>
-              <p style={{ color: '#718096', marginBottom: '1rem', lineHeight: '1.6' }}>
-                {tool.description.slice(0, 120)}...
+              <p style={{ color: '#6b7280', fontSize: '0.875rem', marginBottom: '1rem', lineHeight: '1.5' }}>
+                {tool.description.slice(0, 100)}...
               </p>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ color: '#a0aec0', fontSize: '0.875rem' }}>{tool.category}</span>
-                <div className="rating-badge">
-                  <Star size={16} fill="currentColor" />
-                  {tool.rating}
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                <div style={{ display: 'flex', gap: '0.5rem' }}>
+                  <span style={{ padding: '0.25rem 0.5rem', background: '#f3f4f6', color: '#6b7280', fontSize: '0.75rem', borderRadius: '50px' }}>
+                    AI
+                  </span>
                 </div>
+                <Button className="btn-primary" style={{ padding: '0.5rem 1rem', fontSize: '0.875rem' }}>
+                  Explore Tool
+                </Button>
               </div>
             </div>
           ))}
-        </div>
-        
-        <div style={{ textAlign: 'center', marginTop: '3rem' }}>
-          <Button onClick={() => navigate('/tools')} className="btn-primary" data-testid="view-all-tools-button">
-            View All Tools
-          </Button>
         </div>
       </section>
 
