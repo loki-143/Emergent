@@ -10,7 +10,8 @@ import { toast } from 'sonner';
 export const Home = () => {
   const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState('');
-  const [trendingTools, setTrendingTools] = useState([]);
+  const [allTools, setAllTools] = useState([]);
+  const [displayTools, setDisplayTools] = useState([]);
   const [categories, setCategories] = useState([]);
 
   useEffect(() => {
@@ -19,9 +20,10 @@ export const Home = () => {
 
   const fetchData = async () => {
     try {
-      // Fetch trending tools (top rated)
+      // Fetch all tools
       const toolsRes = await axios.get(`${API}/tools`);
-      setTrendingTools(toolsRes.data.slice(0, 6));
+      setAllTools(toolsRes.data);
+      setDisplayTools(toolsRes.data.slice(0, 6));
 
       // Fetch categories
       const categoriesRes = await axios.get(`${API}/categories`);
@@ -52,57 +54,77 @@ export const Home = () => {
     <div>
       {/* Hero Section */}
       <section className="hero-section" data-testid="hero-section">
-        <div className="float-element float-1"></div>
-        <div className="float-element float-2"></div>
-        <div className="float-element float-3"></div>
+        <div className="hero-bg"></div>
+        <div className="hero-gradient-1"></div>
+        <div className="hero-gradient-2"></div>
+        <div className="hero-gradient-3"></div>
         
         <div className="hero-content">
           <h1 className="hero-title" data-testid="hero-title">
-            Discover the Right AI Tool
-            <br />for Any Task
+            <span>Discover the Right</span>
+            <span className="hero-title-gradient">AI Tool for Any Task</span>
           </h1>
           <p className="hero-subtitle" data-testid="hero-subtitle">
-            Your compass to navigate the world of AI tools. Find, compare, and master the best AI solutions for your needs.
+            Find, compare, and use the best AI & digital tools to boost productivity.
           </p>
           
           <form onSubmit={handleSearch} className="hero-search">
             <div style={{ position: 'relative' }}>
-              <Search style={{ position: 'absolute', left: '1rem', top: '50%', transform: 'translateY(-50%)', color: '#a0aec0' }} size={20} />
+              <Search style={{ position: 'absolute', left: '1.5rem', top: '50%', transform: 'translateY(-50%)', color: '#9ca3af' }} size={20} />
               <Input
                 data-testid="hero-search-input"
                 type="text"
-                placeholder="Search for AI tools..."
+                placeholder="What do you need help with?"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 style={{
-                  paddingLeft: '3rem',
-                  height: '3.5rem',
-                  borderRadius: '50px',
-                  border: '2px solid rgba(255, 107, 157, 0.2)',
-                  fontSize: '1.125rem',
-                  background: 'rgba(255, 255, 255, 0.9)'
+                  paddingLeft: '3.5rem',
+                  paddingRight: '7rem',
+                  height: '4rem',
+                  borderRadius: '12px',
+                  border: '1px solid #e5e7eb',
+                  fontSize: '1rem',
+                  background: 'white',
+                  boxShadow: '0 4px 12px rgba(0, 0, 0, 0.05)'
                 }}
               />
+              <Button 
+                type="submit" 
+                className="btn-primary" 
+                style={{ 
+                  position: 'absolute', 
+                  right: '0.625rem', 
+                  top: '50%', 
+                  transform: 'translateY(-50%)',
+                  height: '3rem',
+                  padding: '0 1.5rem'
+                }} 
+                data-testid="hero-search-button"
+              >
+                Search
+              </Button>
             </div>
-            <Button type="submit" className="btn-primary" style={{ marginTop: '1rem' }} data-testid="hero-search-button">
-              <Search size={20} style={{ marginRight: '0.5rem' }} />
-              Explore Tools
-            </Button>
           </form>
 
-          <div style={{ display: 'flex', gap: '2rem', justifyContent: 'center', marginTop: '2rem', flexWrap: 'wrap' }}>
-            <div style={{ textAlign: 'center' }}>
-              <div style={{ fontSize: '2rem', fontWeight: '700', color: '#ff6b9d' }}>500+</div>
-              <div style={{ color: '#718096' }}>AI Tools</div>
-            </div>
-            <div style={{ textAlign: 'center' }}>
-              <div style={{ fontSize: '2rem', fontWeight: '700', color: '#ff6b9d' }}>50+</div>
-              <div style={{ color: '#718096' }}>Categories</div>
-            </div>
-            <div style={{ textAlign: 'center' }}>
-              <div style={{ fontSize: '2rem', fontWeight: '700', color: '#ff6b9d' }}>100+</div>
-              <div style={{ color: '#718096' }}>Prompts</div>
-            </div>
+          <div className="hero-badges">
+            <span className="hero-badge hero-badge-blue">5,000+ Tools</span>
+            <span className="hero-badge hero-badge-green">100% Free Access</span>
+            <span className="hero-badge hero-badge-purple">AI-Powered Recommendations</span>
+          </div>
+
+          <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', marginTop: '2.5rem', flexWrap: 'wrap' }}>
+            <Button onClick={() => navigate('/tools')} className="btn-primary" style={{ padding: '1rem 2rem' }} data-testid="hero-browse-button">
+              Browse Categories
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Moving Text Section */}
+      <section className="moving-text-section" data-testid="moving-text-section">
+        <div className="moving-text-container">
+          <div className="moving-text">
+            <span>"POWERED BY STERO SONIC LABS" • "POWERED BY STERO SONIC LABS" • </span>
           </div>
         </div>
       </section>
